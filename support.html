@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POHatch Support</title>
+<meta name="description" content="POHatch support — contact, frequently asked questions and links.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e5f'/%3E%3Cpath d='M9 7.5h8.2L22 12.3V24.5H9z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M17 7.8V12.5h4.7' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 20.2h5.5m-2.6-2.6 2.8 2.6-2.8 2.6' fill='none' stroke='%23f0a12a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f7f9; --surface:#ffffff; --ink:#0f1f2e; --ink-2:#3a4c5e; --muted:#66788b;
+    --line:#dde4ec; --brand:#0b6e5f; --brand-2:#095a4e; --brand-soft:#e6f4f1;
+    --radius:14px; --shadow:0 1px 2px rgba(15,31,46,.05), 0 10px 30px rgba(15,31,46,.07);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+  header.site{background:#0b6e5f;color:#fff}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  header.site a.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:750;font-size:1.15rem}
+  header.site nav a{color:#dff3ee;text-decoration:none;margin-left:16px;font-size:.92rem}
+  header.site nav a:hover{color:#fff;text-decoration:underline}
+  main{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:40px 44px;margin:32px auto 40px;max-width:900px}
+  h1{font-size:2rem;margin:0 0 6px;letter-spacing:-.02em}
+  h2{font-size:1.22rem;margin:32px 0 10px;letter-spacing:-.01em}
+  h3{font-size:1.02rem;margin:20px 0 4px}
+  p,li{color:var(--ink-2)}
+  .meta{color:var(--muted);font-size:.92rem;margin:0 0 22px}
+  .card{background:var(--brand-soft);border:1px solid #c7e5de;border-radius:12px;padding:18px 20px;margin:18px 0}
+  .card p{margin:0}
+  a{color:var(--brand)}
+  footer.site{color:var(--muted);font-size:.88rem;padding:0 0 40px;text-align:center}
+  footer.site a{color:var(--brand);text-decoration:none}
+  @media (max-width:640px){main{padding:26px 18px} header.site nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b6e5f"/><path d="M9 7.5h8.2L22 12.3V24.5H9z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M17 7.8V12.5h4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 20.2h5.5m-2.6-2.6 2.8 2.6-2.8 2.6" fill="none" stroke="#f0a12a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      POHatch
+    </a>
+    <nav aria-label="Site">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>POHatch Support</h1>
+  <p class="meta">We answer in English and Korean.</p>
+
+  <div class="card">
+    <p><strong>Email:</strong> <a href="mailto:cuecove.studio@gmail.com">cuecove.studio@gmail.com</a><br>
+    <strong>Response time:</strong> usually within 1–2 business days (Asia/Seoul).</p>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+
+  <h3>How do I install POHatch?</h3>
+  <p>Install POHatch from the Shopify App Store and approve the requested permissions (<code>write_draft_orders</code> and <code>read_products</code>). No card is required for the Free plan.</p>
+
+  <h3>What does POHatch create — orders or drafts?</h3>
+  <p>Draft orders only. You review every parsed line and approve before anything is created. POHatch never completes orders, takes payments or emails buyers.</p>
+
+  <h3>Which purchase order formats and languages are supported?</h3>
+  <p>Pasted email or PDF text, and CSV/TSV exports. The parser understands English, Korean (한국어), Japanese (日本語) and Chinese (简体中文), including mixed-language purchase orders. Try it on the <a href="index.html">live demo</a>.</p>
+
+  <h3>Where is my purchase order data stored?</h3>
+  <p>See the <a href="privacy.html">Privacy Policy</a>. Raw purchase order text is deleted immediately after parsing; parsed review data is kept up to 24 hours unless saved as a draft order.</p>
+
+  <h3>How much does it cost?</h3>
+  <p>Free for 5 purchase orders a month. Starter $29/month (20 POs), Growth $69/month (100 POs), Scale $149/month (300 POs). Paid plans are billed through your Shopify invoice.</p>
+
+  <h3>How do I uninstall or cancel?</h3>
+  <p>Remove the app from your Shopify admin under <em>Settings → Apps and sales channels</em>, or downgrade to the Free plan in the app. On uninstall, your store settings and tokens are deleted within 30 days.</p>
+
+  <h2>Legal</h2>
+  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+</main>
+
+<footer class="site">
+  <p>© 2026 Cuecove Studio · <a href="index.html">POHatch demo</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> · <a href="support.html">Support</a></p>
+</footer>
+</body>
+</html>
