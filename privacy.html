@@ -53,7 +53,7 @@
 
 <main>
   <h1>POHatch Privacy Policy</h1>
-  <p class="meta">Effective date: December 21, 2026 · Applies to the POHatch Shopify application and the <a href="index.html">POHatch demo page</a>.</p>
+  <p class="meta">Effective date: December 21, 2026 · Last updated: December 24, 2026 · Applies to the POHatch Shopify application and the <a href="index.html">POHatch demo page</a>.</p>
 
   <p>POHatch ("POHatch", "we", "us") is a Shopify application developed and operated by <strong>Cuecove Studio</strong>, 69 Deokso-ro 97beon-gil, Wabu-eup, Namyangju-si, Gyeonggi-do 12208, Republic of Korea. This policy explains what data POHatch processes when you install and use the app, and how you can contact us.</p>
 
@@ -71,22 +71,22 @@
     </thead>
     <tbody>
       <tr>
-        <td>Store name, myshopify domain, shop owner email, plan/locale settings</td>
-        <td>Install the app, authenticate, provide support, manage billing status</td>
+        <td>Store domain (myshopify.com), access token and scope, install and webhook timestamps, plan and subscription status</td>
+        <td>Install the app, authenticate with the Shopify Admin API, provide support, manage billing status</td>
         <td>Contract (merchant)</td>
-        <td>Until the app is uninstalled, then deleted within 30 days</td>
+        <td>Until the app is uninstalled. On <code>app/uninstalled</code> the access token is revoked and the plan is reset; on <code>shop/redact</code> the store's rows are deleted immediately</td>
       </tr>
       <tr>
-        <td>App settings and SKU mapping rules</td>
-        <td>Remember how your store maps buyer SKUs to Shopify variants</td>
+        <td>Purchase order content you paste into the app (PO number, dates, buyer name and email, line items, prices, notes)</td>
+        <td>Parse the PO in your browser and create the draft order you approve; the buyer email is passed to Shopify as the draft order email</td>
         <td>Contract (merchant)</td>
-        <td>Until uninstalled; deletable in-app</td>
+        <td>Not stored by POHatch. Parsing runs in your browser and raw PO text is not uploaded; the parsed order is sent only when you create the draft order, and the buyer email is forwarded to Shopify without being stored in our database</td>
       </tr>
       <tr>
-        <td>Purchase order content you paste or forward (PO number, dates, buyer name/email, shipping address if present, line items, prices, notes)</td>
-        <td>Parse the PO and create the draft order you approve</td>
+        <td>Draft-order record kept by POHatch (draft order ID and name, PO number, invoice URL, total amount, currency, creation time) — no customer personal data</td>
+        <td>Show your monthly usage and keep an audit trail of draft orders created through the app</td>
         <td>Contract (merchant)</td>
-        <td>Parsed review data kept up to 24 hours if not saved as a draft; raw PO text deleted immediately after parsing completes</td>
+        <td>Until <code>shop/redact</code>, when it is deleted immediately</td>
       </tr>
       <tr>
         <td>Draft order data created in your Shopify store</td>
@@ -95,17 +95,17 @@
         <td>Stored in your Shopify store, governed by your Shopify terms</td>
       </tr>
       <tr>
-        <td>Diagnostic logs (shop domain, timestamps, error codes, request IDs)</td>
+        <td>Request metadata (method, path, status, time) recorded by Cloudflare Workers Logs</td>
         <td>Reliability and security</td>
         <td>Legitimate interest</td>
-        <td>30 days, with personal data masked</td>
+        <td>Short period in Cloudflare Workers Logs; email values are not logged</td>
       </tr>
     </tbody>
   </table>
-  <p>We do <strong>not</strong> sell personal data, do not use purchase order or customer data for advertising or AI model training, and do not collect data from the merchant's storefront or visitors.</p>
+  <p>We do <strong>not</strong> sell personal data, do not use purchase order or customer data for advertising or AI model training, and do not collect data from the merchant's storefront or visitors. POHatch does not use an AI or LLM model: purchase orders are parsed with deterministic rules.</p>
 
   <h2>3. Shopify Protected Customer Data</h2>
-  <p>When a purchase order includes buyer name, email, phone or address, POHatch treats it as Protected Customer Data under Shopify's data protection requirements: we collect only the fields needed to create the draft order you approve, use them only for that purpose, encrypt them in transit (TLS) and at rest (AES-256, encrypted backups), restrict access to authorised personnel, and keep test and production data separate. We do not store buyer data for our own purposes.</p>
+  <p>When a purchase order includes a buyer email, POHatch treats it as Protected Customer Data under Shopify's data protection requirements. The buyer email is the only protected customer field POHatch processes: it is passed to Shopify as the draft order email when you approve a draft order, is used for no other purpose, and is not stored in our database (our tables have no customer email or address columns). Parsing is deterministic and runs in your browser — no AI or LLM service receives purchase order data. Data is encrypted in transit (HTTPS/TLS), and Cloudflare D1, our database, applies encryption at rest by default. POHatch is operated by one person at Cuecove Studio, and access is limited to that operator's password-protected, two-factor-authenticated accounts. Test and production data are kept separate. We do not store buyer data for our own purposes.</p>
 
   <h2>4. Sub-processors</h2>
   <table>
@@ -124,15 +124,15 @@
   <h2>5. Data subject rights (GDPR / UK GDPR and similar laws)</h2>
   <ul>
     <li><strong>Access, correction, deletion, portability, objection</strong> — buyers should contact the merchant they purchased from; we support merchants in answering these requests.</li>
-    <li><strong>Shopify privacy webhooks</strong> — POHatch listens to <code>customers/data_request</code>, <code>customers/redact</code> and <code>shop/redact</code>. We respond to data access requests within 30 days of the request being verified, and complete erasure requests within 30 days.</li>
-    <li><strong>Uninstall</strong> — when the app is uninstalled, we delete store settings and token data within 30 days (Shopify's uninstall webhook starts a 30-day retention window, after which all shop data is purged).</li>
+    <li><strong>Shopify privacy webhooks</strong> — POHatch listens to <code>customers/data_request</code>, <code>customers/redact</code> and <code>shop/redact</code> and records each webhook delivery (topic, shop, webhook ID, payload, received time) in a compliance log so we can respond. Because POHatch does not store customer personal data, a <code>customers/data_request</code> or <code>customers/redact</code> request is answered on that basis. We respond to a verified data access request within 30 days.</li>
+    <li><strong>Uninstall</strong> — when the app is uninstalled, the <code>app/uninstalled</code> webhook revokes the store's access token, resets the plan and marks the shop as uninstalled. When Shopify sends the <code>shop/redact</code> webhook, POHatch deletes the store's rows (shop record, draft-order records and usage counters) immediately.</li>
   </ul>
 
   <h2>6. International transfers</h2>
   <p>Where personal data of EU or UK data subjects is transferred outside the EEA or the UK — for example to our hosting provider's global edge network or to our support mailbox provider in the United States — we rely on the European Commission's Standard Contractual Clauses (and the UK International Data Transfer Addendum where applicable), together with supplementary measures such as encryption in transit and at rest.</p>
 
   <h2>7. Security</h2>
-  <p>TLS 1.2+ in transit, encryption at rest, least-privilege access tokens scoped to <code>write_draft_orders</code> and <code>read_products</code> only, log masking, dependency review, and regular removal of stale data.</p>
+  <p>HTTPS with TLS 1.2+ in transit; Cloudflare D1 encrypts stored data at rest by default; Shopify webhooks are verified by HMAC-SHA256; least-privilege access tokens scoped to <code>write_draft_orders</code> and <code>read_products</code> only; application logs record request metadata without email values; the operator's production accounts use strong generated passwords and two-factor authentication; test and production data are kept separate.</p>
 
   <h2>8. Children's data</h2>
   <p>POHatch is a business tool and is not directed to children.</p>

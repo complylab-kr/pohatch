@@ -69,16 +69,16 @@
   <p>Draft orders only. You review every parsed line and approve before anything is created. POHatch never completes orders, takes payments or emails buyers.</p>
 
   <h3>Which purchase order formats and languages are supported?</h3>
-  <p>Pasted email or PDF text, and CSV/TSV exports. The parser understands English, Korean (한국어), Japanese (日本語) and Chinese (简体中文), including mixed-language purchase orders. Try it on the <a href="index.html">live demo</a>.</p>
+  <p>Pasted email or PDF text, or text loaded from a CSV/TSV or TXT export. File upload, email forwarding and Excel files are not supported. The parser understands English, Korean (한국어), Japanese (日本語) and Chinese (简体中文), including mixed-language purchase orders. Try it on the <a href="index.html">live demo</a>.</p>
 
   <h3>Where is my purchase order data stored?</h3>
-  <p>See the <a href="privacy.html">Privacy Policy</a>. Raw purchase order text is deleted immediately after parsing; parsed review data is kept up to 24 hours unless saved as a draft order.</p>
+  <p>See the <a href="privacy.html">Privacy Policy</a>. Purchase order text you paste or load is parsed in your browser and is not stored by POHatch. When you create a draft order, the buyer email is passed to Shopify as the draft order email; our database does not store buyer emails or addresses.</p>
 
   <h3>How much does it cost?</h3>
   <p>Free for 5 purchase orders a month. Starter $29/month (20 POs), Growth $69/month (100 POs), Scale $149/month (300 POs). Paid plans are billed through your Shopify invoice.</p>
 
   <h3>How do I uninstall or cancel?</h3>
-  <p>Remove the app from your Shopify admin under <em>Settings → Apps and sales channels</em>, or downgrade to the Free plan in the app. On uninstall, your store settings and tokens are deleted within 30 days.</p>
+  <p>Remove the app from your Shopify admin under <em>Settings → Apps and sales channels</em>, or downgrade to the Free plan in the app. On uninstall, your store's access token is revoked and the plan is reset; when Shopify sends the shop/redact webhook, the store's records in our database are deleted immediately.</p>
 
   <h2>Legal</h2>
   <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
